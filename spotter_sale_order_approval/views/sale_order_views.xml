@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_order_form_inherit_approval_limit" model="ir.ui.view">
+        <field name="name">sale.order.form.approval.limit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form//header//button[@name='action_quotation_send']" position="after">
+                <button name="approve_request"
+                        string="Approve 1 "
+                        type="object"
+                        invisible="not is_approve_limit"
+                        groups="spotter_sale_order_approval.sale_user2_access"/>
+                <button name="approve_request_user"
+                        string="Approve 2"
+                        type="object"
+                        invisible="not is_approve_limit  or state in ['draft']"
+                        groups="spotter_sale_order_approval.sale_user1_access"/>
+            </xpath>
+
+            <xpath expr="//field[@name='team_id']" position="after">
+                <field name="is_approve_limit"/>
+            </xpath>
+            <xpath expr="//form//header//button[@name='action_confirm'][1]" position="attributes">
+            <attribute name="invisible">is_approve_limit or state not in  ['approve']</attribute>
+        </xpath>
+             <xpath expr="//form//header//button[@name='action_confirm'][2]" position="attributes">
+            <attribute name="invisible">is_approve_limit or state  in  ['approved','approve','sale']</attribute>
+        </xpath>
+             <xpath expr="//form//header//button[@name='action_quotation_send'][1]" position="attributes">
+            <attribute name="invisible">is_approve_limit or state in ['sale']</attribute>
+        </xpath>
+
+        </field>
+    </record>
+</odoo>

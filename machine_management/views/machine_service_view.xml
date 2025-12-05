@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+ <odoo>
+    <record id="machine_service_action" model="ir.actions.act_window">
+        <field name="name">Machine Services </field>
+        <field name="res_model">machine.service</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{"search_default_machine_id":1}</field>
+
+    </record>
+    <record id="machine_service_view" model="ir.ui.view">
+            <field name = "name">Service view</field>
+                <field name ="model">machine.service</field>
+                <field name ="arch" type ="xml">
+                    <list string ="list">
+                            <field name="machine_id"/>
+                            <field name="customer_id"/>
+                            <field name="techperson_id"/>
+                            <field name="invoice_id"/>
+                    </list>
+                </field>
+    </record>
+    <record id="machine_service_form_view" model="ir.ui.view">
+        <field name="name">Machine services</field>
+        <field name="model">machine.service</field>
+        <field name="arch" type="xml">
+            <form string="Form view">
+                <header>
+                    <button  name="action_to_open"
+                             type="object" string="Start"
+                             invisible="state in ['started', 'done', 'close','cancel']"/>
+                    <button  name="action_to_close"
+                             type="object" string="Close"
+                             invisible="state in ['done','cancel']"
+                    />
+                    <button  name="action_to_cancel"
+                             type="object" string="Cancel"
+                             invisible="state in ['cancel']"/>
+                    <button string="Create Invoice"
+                            name="action_invoice_machines" type="object"
+                            class="btn-primary"
+                            invisible=" state != 'done' or invoice_status == 'invoiced'"/>
+
+                    <field name="state" widget="statusbar"
+                               statusbar_visible="open,started,done,cancel"/>
+                </header>
+
+                <sheet>
+                    <widget name="web_ribbon" title="Archived"
+                            bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_button_box" name="button_box">
+                                <button name="action_view_invoice"
+                                        type="object"
+                                        class="oe_stat_button"
+                                        icon="fa-check-square-o"
+                                        invisible="invoices_count == 0"
+                                        >
+                                    <field string="Invoices"
+                                           name="invoices_count"
+                                           widget="statinfo"/>
+
+                                </button>
+                                </div>
+                    <group>
+                        <group>
+                            <field name="machine_id"/>
+                            <field name="customer_id"/>
+                            <field name="techperson_id"/>
+
+                        </group>
+                        <group>
+                            <field name="date"/>
+                            <field name="company_id"/>
+                        </group>
+                    </group>
+                    <group>
+                        <notebook>
+                            <page string="Description">
+                                <field name="description"/>
+                            </page>
+                            <page string="Internal Notes">
+                                <field name="internal_notes" widget="html"/>
+                            </page>
+                            <page string="Parts">
+                                <field name="parts_consumed_ids"/>
+                            </page>
+                        </notebook>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="service_search_view" model="ir.ui.view">
+        <field name="name">service filters</field>
+        <field name="model">machine.service</field>
+        <field name="arch" type="xml">
+            <search string="Service Filter">
+                <filter string="Active" name="active"
+        domain="[('active', '=', True)]"/>
+                <filter string="Archived" name="active"
+        domain='[("active", "=", False)]'/>
+                <filter string="Machines" name="machine_id"
+                        context="{'group_by':'machine_id'}"/>
+            </search>
+        </field>
+     </record>
+</odoo>

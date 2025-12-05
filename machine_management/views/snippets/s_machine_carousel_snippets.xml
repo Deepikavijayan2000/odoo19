@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="s_machine_carousel_snippets" name="Machine Carousel Snippet">
+         <section class="s_machine_carousel_snippets" >
+                         <div id="top_machines_carousel"/>
+        </section>
+    </template>
+
+   <template id="machine_carousel_snippets" inherit_id="website.snippets" name="Machine_Carousel- Snippets">
+   <!-- Create the group -->
+   <xpath expr="//snippets[@id='snippet_groups']/*[1]" position="before">
+      <t snippet-group="dynamic_machine" t-snippet="website.s_snippet_group" string="Dynamic Machines"/>
+   </xpath>
+   <!-- Add the custom snippet to the group -->
+   <xpath expr="//snippets[@id='snippet_structure']/*[1]" position="before">
+      <t t-snippet="machine_management.s_machine_carousel_snippets" string="Custom snippet" group="dynamic_machine">
+         <keywords>carousel</keywords>
+      </t>
+   </xpath>
+</template>
+
+</odoo>

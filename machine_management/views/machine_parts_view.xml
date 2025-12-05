@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+    <odoo>
+        <record id="machine_parts_view" model="ir.ui.view">
+            <field name = "name">Machine view</field>
+                <field name ="model">machine.parts</field>
+                <field name ="arch" type ="xml">
+                    <list string ="list" editable="bottom">
+                        <field name="product_id"/>
+                        <field name="product_uom_id"/>
+                        <field name="quantity"/>
+                        <field name="unit_price"/>
+                    </list>
+                </field>
+
+        </record>
+    </odoo>

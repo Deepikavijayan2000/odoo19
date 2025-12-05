@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="pos_purchase_limit_popup.InfoPopup">
+        <Dialog title.translate="Limit Exceeded!!">
+            <div class="modal-body custom-form-view">
+
+                <p >
+                    <t t-esc="this.props.body"/>
+                </p>
+
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary o-default-button" t-on-click="confirm">Ok</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

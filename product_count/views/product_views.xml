@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record model="ir.ui.view" id="product_variant_advanced_order_form">
+        <field name="name">Product Variant order Form</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_normal_form_view"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button class="oe_stat_button"
+                         type="object"
+                         icon="fa-check"
+                         name="action_get_purchase_count"
+                         >
+                    <field string="Purchase"
+                               name="purchase_order_count"
+                               widget="statinfo"/>
+                </button>
+            </div>
+            <div name="button_box" position="inside">
+                <button class="oe_stat_button"
+                         type="object"
+                         icon="fa-check"
+                         name="action_get_sales_count"
+                         >
+                    <field string="Sales Order"
+                               name="sales_order_count"
+                               widget="statinfo"/>
+                </button>
+            </div>
+            <xpath expr="//field[@name='type']" position="after">
+                <field name="to_quantity" />
+                <field name="sales_count" />
+                <field name="purchase_count" />
+                <field name="customer_id" />
+                <field name="tax_ids" widget="many2many_tax_tags"/>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

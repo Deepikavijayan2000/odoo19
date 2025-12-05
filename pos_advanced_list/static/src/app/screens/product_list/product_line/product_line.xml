@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <t t-name="point_of_sale.ProductLine">
+        <tr>
+            <td>
+<!--                <t t-log ="this"/>-->
+<!--                <t t-log="this.pos.editProduct(this.props.product)"/>-->
+                <t t-log="this.props.product.product_tmpl_id"/>
+                <strong t-esc="this.props.product.display_name" />
+                <br/>
+<!--                <span class="text-muted small">Barcode: <t t-esc="this.props.product.barcode || ' '"/></span>-->
+            </td>
+            <td class="text-end">
+                <span><t t-esc="this.props.product.default_code || ' '"/></span>
+            </td>
+<!--            <td class="text-end">-->
+<!--                <span><t t-esc="this.props.product.product_tmpl_id.pos_categ_ids[0].sequence"/></span>-->
+<!--            </td>-->
+            <td>
+                <span><t t-esc="this.props.product.lst_price"/> ₹</span>
+            </td>
+            <td class="text-end">
+                <Dropdown>
+                   <DropdownItem t-on-click="() => this.props.onClickEdit(this.props.product)">
+                        Edit
+                    </DropdownItem>
+                </Dropdown>
+            </td>
+        </tr>
+    </t>
+
+</templates>

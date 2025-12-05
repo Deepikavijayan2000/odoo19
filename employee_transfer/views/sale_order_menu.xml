@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id='action_sale_order_line' model='ir.actions.act_window'>
+        <field name="name">Sale Order Line</field>
+        <field name="res_model">sale.order.line</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_sale_order_line"
+                action="action_sale_order_line"
+                parent="sale.sale_order_menu"
+                sequence="10"/>
+    <record id="action_get_sale_orderline" model="ir.actions.server">
+         <field name="name">Get sale orderline </field>
+         <field name="model_id" ref="sale.model_sale_order_line"/>
+        <field name="binding_model_id" ref="sale.model_sale_order_line"/>
+            <field name="binding_view_types">list</field>
+         <field name="state">code</field>
+        <field name="code">action=records.action_open_wizard()</field>
+      </record >
+
+</odoo>

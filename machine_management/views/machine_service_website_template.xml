@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+<template id="web_form_template">
+   <t t-call="website.layout">
+       <div id="wrap" class="oe_structure oe_empty">
+               <div class="container">
+                   <form action="/webform/submit" enctype="multipart/form-data" class="o_mark_required" method="POST">
+                       <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                       <section class="s_title parallax s_parallax_is_fixed bg-black-50 pt24 pb24" data-vcss="001" data-snippet="s_title" data-scroll-background-ratio="1">
+                    <span class="s_parallax_bg oe_img_bg" style="background-image: url('/web/image/website.s_parallax_default_image'); background-position: 50% 0;"/>
+                    <div class="o_we_bg_filter bg-black-50"/>
+                    <div class="container">
+                        <h1> Machine Services</h1>
+                    </div>
+                </section>
+                       <div class="container s_allow_columns">
+                        <div class="row">
+                            <div class="col-lg-7 mt-4 mt-lg-0">
+                                <p class="lead">
+                                    Contact us about anything related to our company or services.<br/>
+                                    We'll do our best to get back to you as soon as possible.
+                                </p>
+
+                           <div class="mb-3 col-lg-6 s_website_form_field s_website_form_custom" data-type="char" data-name="Field">
+                                    <label for="machine_id" class="s_website_form_label" style="width: 200px"></label>
+                                    <select class="form-select" name="machines"
+                                            id="machines" required="required">
+                                        <option value="">Select machine</option>
+                                        <t t-foreach="machines" t-as="machine">
+                                            <option t-att-value="machine.id">
+                                              <t t-esc="machine.name"/>
+                                            </option>
+                                        </t>
+                                    </select>
+
+                           </div>
+
+                           <div class="mb-3 col-lg-6 s_website_form_field s_website_form_custom" data-type="char" data-name="Field">
+                                    <label for="customer_id" class="s_website_form_label" style="width: 200px"></label>
+                                    <select class="form-select" name="customers" id="customers" required="required">
+                                      <option value="">Select Customer</option>
+                                          <t t-foreach="customers" t-as="cust">
+                                              <option t-att-value="cust.id">
+                                                  <t t-esc="cust.name"/>
+                                              </option>
+                                          </t>
+                                    </select>
+                               </div>
+                           <div class="mb-3 col-lg-6 s_website_form_field s_website_form_custom" data-type="char" data-name="Field">
+                                    <label for="techperson_id" class="s_website_form_label" style="width: 200px"></label>
+                                    <select class="form-select" name="users" id="users" required="required">
+                                          <option value="">Select Techperson</option>
+                                          <t t-foreach="users" t-as="user">
+                                              <option t-att-value="user.id">
+                                                  <t t-esc="user.name"/>
+                                              </option>
+                                          </t>
+                                    </select>
+
+                           </div>
+<!--                                    <div class="mb-3 col-lg-6 s_website_form_field s_website_form_custom" data-type="char" data-name="Field">-->
+<!--                                    <label for="date" class="s_website_form_label" style="width: 200px"></label>-->
+<!--                                    <input type="datetime-local" name="date"/>-->
+
+<!--                               </div>-->
+
+                           <!-- Submit Button -->
+                       <section>
+                           <div>
+                               <div class="form-group col-12">
+                                   <div style="width: 200px;"></div>
+                                   <button type="submit" class="btn btn-primary">Submit</button>
+                               </div>
+                           </div>
+                       </section>
+                            </div>
+                        </div>
+                       </div>
+
+                   </form>
+               </div>
+       </div>
+   </t>
+</template>
+
+</odoo>

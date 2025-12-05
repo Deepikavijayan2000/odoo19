@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="machine_management_action" model="ir.actions.act_window">
+        <field name="name">Machine Management </field>
+        <field name="res_model">machine.management</field>
+        <field name="view_mode">list,form,search</field>
+    </record>
+    <record id="machine_management_tree_view" model="ir.ui.view">
+        <field name="name">Machine Tree</field>
+        <field name="model">machine.management</field>
+        <field name="arch" type="xml">
+                <list string="Tree_view">
+                    <field name="name"/>
+                    <field name="customer_id"/>
+                    <field name="date_of_purchase"/>
+                    <field name="purchase_value" optional="hide"/>
+                    <field name="state" optional="hide"/>
+                    <field name="active"/>
+                </list>
+        </field>
+    </record>
+    <record id="machine_management_form_view" model="ir.ui.view">
+        <field name="name">Machine View</field>
+        <field name="model">machine.management</field>
+        <field name="arch" type="xml">
+            <form string="Form_view" class="o_machine">
+                <header>
+                        <field name="state" widget="statusbar"
+                               options="{'clickable': '1'}"
+                               statusbar_visible="active,in_service"/>
+                        <button id ="538" name="action_create_transfer"
+                                        type="object"
+                                        string="Create Transfer"
+                                         />
+                        <button id ="539" name="action_create_case"
+                                        type="object"
+                                        string="Create case"
+                                         />
+                        <button id ="540" name="action_show_all_cases"
+                                        type="object"
+                                        string="All cases"
+                                         />
+                        <button name="action_confirm_purchase" type="object" string="Confirm"/>
+
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="In Service"
+                            invisible="state in ['active']"/>
+                    <widget name="web_ribbon" title="Archived"
+                            bg_color="text-bg-danger" invisible="active"/>
+
+
+                        <div class="oe_button_box" name="button_box">
+                                <button name="action_view_transfer"
+                                        type="object"
+                                        class="oe_stat_button"
+                                        icon="fa-check-square-o"
+                                        invisible="transfer_count==0">
+                                    <field string="Transfers"
+                                           name="transfer_count"
+                                           widget="statinfo"/>
+                                </button>
+                                <div class="oe_button_box" name="button_box">
+                                <button name="action_view_service"
+                                        type="object"
+                                        class="oe_stat_button"
+                                        icon="fa-check-square-o">
+                                    <field string="Services"
+                                           name="service_count"
+                                           widget="statinfo"/>
+                                </button>
+                                </div>
+                        </div>
+                        <group>
+                            <div>
+                                <h1>
+                                    <field name="number"/>
+                                </h1>
+                                <field name="image" widget="image"
+                                       class="oe_avatar"/>
+                                <label for="name" string="Name"/>
+                                <h1>
+                                        <div class="d-flex">
+                                            <field class="text_break"
+                                                   name="name" widget="text"/>
+
+                                        </div>
+                                </h1>
+                            </div>
+                        </group>
+                                <group>
+                                    <group>
+                                        <field name="tag_ids"
+                                               widget="many2many_tags"
+                                               options="{'color_field':'colors'}"
+                                        />
+                                        <field name="customer_id"/>
+                                        <field name="currency_id"
+                                               invisible="1"/>
+                                        <field name="purchase_value"/>
+                                        <field name="company_id"
+                                               groups="base.group_multi_company"
+                                               options="{'no_create': True}"/>
+                                        <field name="serial_number"/>
+
+                                    </group>
+                                    <group>
+                                        <field name="date_of_purchase"/>
+                                        <field name="active"/>
+                                        <field name="is_warranty"/>
+                                        <field name="machine_type_id"/>
+                                        <field name="machine_age"/>
+                                        <field name="purchase_id"/>
+                                        <field name="product_id"/>
+                                        <field name="price"/>
+                                    </group>
+                                </group>
+
+                        <notebook>
+                            <page string="Machine Parts">
+                                <field name="machine_parts_ids" widget="sol_o2m">
+                                </field>
+                            </page>
+                            <page string="Description">
+                                <field name="description"
+                                       placeholder="Description"/>
+                            </page>
+                            <page string="Machine Instructions">
+                                <field name="machine_instructions"
+                                       placeholder="Write instructions here..."
+                                       widget="html"/>
+                            </page>
+                            <page string="Other Info">
+                                <group>
+
+                                    <field name="service_frequency"
+                                           string="Service frequency"/>
+                                    <field name="last_service_date"
+                                           string="Last Service"/>
+                                </group>
+                            </page>
+                        </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="machine_search_view" model="ir.ui.view">
+        <field name="name">Machine filters</field>
+        <field name="model">machine.management</field>
+        <field name="arch" type="xml">
+            <search string="Tests">
+                <field name="name"/>
+                <field name="active"/>
+                <field name="is_warranty"/>
+                <field name="machine_type_id"/>
+                <filter string="Active" name="active"
+        domain="[('active', '=', True)]"/>
+                <filter string="Archived" name="active"
+        domain='[("active", "=", False)]'/>
+
+                <filter string="State" name="state"
+        domain='[("state", "=", "in_service")]'/>
+                <filter string="Warranty" name="is_warranty"
+        domain="[('is_warranty', '!=', False)]"/>
+
+                <filter string="state" name="state"
+                        context="{'group_by':'state'}"/>
+                <filter string="Customer" name="customer_id"
+                        context="{'group_by':'customer_id'}"/>
+                <filter string="Types" name="machine_type_id"
+                        context="{'group_by':'machine_type_id'}"/>
+                <filter string="Purchase Date" name="date_of_purchase"
+                        context="{'group_by':'date_of_purchase'}"/>
+            </search>
+        </field>
+    </record>
+
+</odoo>

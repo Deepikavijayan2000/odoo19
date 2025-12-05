@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record model="ir.ui.view" id="product_variant_advanced_order_form">
+        <field name="name">Product Variant order Form</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_normal_form_view"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='type']" position="after">
+<!--                <field name="product_rating" />-->
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

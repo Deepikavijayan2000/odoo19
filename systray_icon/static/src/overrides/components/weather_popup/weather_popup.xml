@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+<t t-name="weather_dialog_template" owl="1">
+    <Dialog title.translate="Weather Info!!">
+        <div>
+
+            <h3 style="margin-bottom:10px;">
+                Weather Information
+            </h3>
+            <div>
+                <t t-log="this"/>
+                <p><strong><t t-esc="props.temperature"/></strong>°C</p>
+<!--                <p> Humidity: <t t-esc="props.weather.humidity"/>%</p>-->
+<!--                <p> Wind: <t t-esc="props.weather.wind"/> km/h</p>-->
+<!--                <p> Location: <t t-esc="props.weather.city"/></p>-->
+            </div>
+
+        </div>
+    </Dialog>
+    </t>
+</templates>
+

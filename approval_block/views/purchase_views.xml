@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+<record model="ir.ui.view" id="purchase_advanced_order_form">
+        <field name="name">Purchase order Form</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='fiscal_position_id']" position="after">
+                <field name="approval_block_id" />
+            </xpath>
+        </field>
+</record>
+</odoo>

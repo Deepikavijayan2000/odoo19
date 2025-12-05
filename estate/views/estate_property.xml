@@ -1,0 +1,104 @@
+<odoo>
+    <record id="test_model_action" model="ir.actions.act_window">
+        <field name="name">Property</field>
+        <field name="res_model">test_model</field>
+        <field name="view_mode">list,form,search</field>
+    </record>
+    <record id ="test_list_action" model="ir.ui.view">
+        <field name="name">Property</field>
+        <field name="model">test_model</field>
+        <field name="arch" type="xml">
+            <list string="Tests" decoration-success="status=='n' or status=='a'"
+                  decoration-bf="status in ['n', 'c']" decoration-muted="status=='s'">
+                <field name="name"/>
+                <field name="postcode"/>
+                <field name="tag_ids" widget="many2many_tags" />
+                <field name="bedrooms"/>
+                <field name="living_area"/>
+                <field name="expected_price" optional="hide"/>
+                <field name="selling_price" optional="hide"/>
+                <field name="date_availability" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id = "test_form_action" model="ir.ui.view">
+        <field name = "name">Property</field>
+        <field name ="model">test_model</field>
+        <field name ="arch" type ="xml">
+                <form string = "test_view">
+                    <form>
+                        <header>
+                                <field name="status" widget="statusbar" options="{'clickable': '1', 'fold_field': 'fold'}" statusbar_visible="n,r,a,s,c" />
+                                <group invisible="status == 's' or status == 'c'">
+                                <button name="action_do_something" type="object" string="SOLD"/>
+                                <button name="cancel" type="object" string="CANCEL"/>
+                                </group>
+                            </header>
+                        </form>
+                    <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="tag_ids" widget="many2many_tags" options="{'color_field':'color', 'no_create': True, 'no_edit': True}" class="oe_inline}"/>
+
+                        <field name="property_type" options="{'no_create': True, 'no_edit': True}" class="oe_inline"/>
+                        <field name="postcode" class="oe_inline"/>
+                        <field name="date_availability"/>
+                        <field name="expected_price"/>
+                        <field name="selling_price"/>
+                        <field name="best_price"/>
+                </group>
+                        <notebook>
+                            <page string = "Description">
+                                <group>
+                                    <field name="description"/>
+                                    <field name="bedrooms"/>
+                                    <field name="living_area"/>
+                                    <field name="facades"/>
+                                    <field name="garage"/>
+                                    <field name="garden"/>
+                                    <field name="garden_area" invisible="not garden"/>
+                                    <field name="active"/>
+                                    <field name="garden_orientation" invisible="not garden"/>
+                                    <field name="total_area"/>
+
+
+                                </group>
+                            </page>
+                            <page string="Offers">
+                                <group>
+                                    <field name="offer" readonly="status in ['s', 'c']"/>
+                                </group>
+                            </page>
+                            <page string="Other info">
+                                <group>
+                                    <field name="Sales_man"/>
+                                    <field name="Buyer"/>
+                                </group>
+                            </page>
+                        </notebook>
+                     </sheet>
+                </form>
+        </field>
+    </record>
+
+    <record id="form_search_action" model="ir.ui.view">
+        <field name="name">Default filter</field>
+        <field name="model">test_model</field>
+        <field name="arch" type="xml">
+            <search string="Tests">
+                <field name="name"/>
+                <field name="date_availability"/>
+                <field name="bedrooms"/>
+                <field name="living_area"/>
+                <filter string="Archived" name="archived"
+        domain="[('active', '=', False)]"/>
+                <filter string="new state" name="State"
+        domain="[('status', '=', 'n')]"/>
+                <filter name="available" string="Available"
+        domain="[('active', '=', True), '|', ('status', '=', 'n'), ('status', '=', 'r')]"/>
+
+            </search>
+
+        </field>
+    </record>
+</odoo>

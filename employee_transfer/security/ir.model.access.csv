@@ -1,0 +1,5 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+
+access_employee_transfer,access.employee.transfer,model_employee_transfer,base.group_user,1,1,1,1
+access_custom_sale_order,access.custom.sale.order,model_custom_sale_order,base.group_user,1,1,1,1
+

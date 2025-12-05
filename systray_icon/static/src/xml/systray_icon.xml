@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+   <t t-name="systray_icon" owl="1">
+       <Dropdown>
+                <button class="btn btn-secondary">
+                    <span class="o_dropdown_title"></span>
+                          <i id="show_weather"
+                           class="fa fa-cloud"
+                           role="img"
+                           style="color: white; margin-bottom:10px; padding:13px;"
+                           t-on-click="_openWeatherModel"
+                                />
+                </button>
+               <t t-set-slot="content">
+            <div style="width:330px; padding:18px; border-radius:10px;
+                        background:white;
+                        font-family:Arial;">
+
+                <t t-if="state.loaded">
+
+                    <div style="text-align:center;">
+                        <span style="font-size:13px; color:#555;">
+                            <t t-esc="state.weather.date"/>
+                        </span>
+                        <h1 style="margin:8px 0; font-size:32px;">
+                            <t t-esc="state.weather.temp"/>° <span style="font-size:22px;">
+                            <t t-esc="state.weather.data.weather[0].main"/>
+                        </span>
+                        </h1>
+
+                        <img t-att-src="'https://openweathermap.org/img/wn/' + state.weather.icon + '@4x.png'"
+                             style="width:90px; height:90px; margin:5px 0;"/>
+                    </div>
+
+                    <p style="margin:6px 0; font-size:14px;">
+                        <b>Description:</b> <t t-esc="state.weather.data.weather[0].description"/>
+                    </p>
+
+                    <p style="margin:6px 0; font-size:14px;">
+                        <b>City:</b> <t t-esc="state.weather.data.name"/>
+                    </p>
+
+                    <p style="margin:6px 0; font-size:14px;">
+                        <b>Humidity:</b> <t t-esc="state.weather.data.main.humidity"/> %
+
+                        <b>Wind:</b> <t t-esc="state.weather.data.wind.speed"/> km/h
+                    </p>
+                    <p style="margin:6px 0; font-size:14px;">
+                        <b>Day:</b> <t t-esc="state.weather.temp_day"/> ↓
+
+                        <b>Night</b> <t t-esc="state.weather.temp_night"/> ↑
+                    </p>
+
+
+
+                    <p style="margin:6px 0; font-size:12px;">
+                        <b>Last Updated:</b> <t t-esc="state.weather.last_update"/>
+                    </p>
+                </t>
+            </div>
+        </t>
+    </Dropdown>
+</t>
+</templates>
+

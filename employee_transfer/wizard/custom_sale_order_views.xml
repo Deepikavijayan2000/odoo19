@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id='action_custom_sale_order' model='ir.actions.act_window'>
+        <field name="name">Custom Sale Order</field>
+        <field name="res_model">custom.sale.order</field>
+        <field name="view_mode">form</field>
+    </record>
+
+    <record id="custom_sale_view_form" model="ir.ui.view">
+       <field name="name">custom.sale.order</field>
+       <field name="model">custom.sale.order</field>
+       <field name="arch" type="xml">
+           <form string="Custom sale">
+               <group>
+                   <field name="customer_id" />
+               </group>
+               <footer>
+                        <button string="Confirm" name="action_create_custom_sale_order" type="object" class="oe_highlight"  />
+               </footer>
+           </form>
+       </field>
+    </record>
+</odoo>

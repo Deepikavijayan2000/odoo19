@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+   <data>
+       <record id="email_template_name" model="mail.template">
+           <field name="name">EMAIL TEMPLATE NAME</field>
+           <field name="model_id" ref="machine_management.model_machine_service"/>
+           <field name="subject">{{ object.company_id.name }}</field>
+           <field name="email_from">{{ (object.techperson_id.email) }}</field>
+           <field name="partner_to">{{ object.customer_id.email}}</field>
+           <field name="use_default_to" eval="False"/>
+           <field name="description">To notify customers about service closing</field>
+           <field name="body_html" type="html">
+               <div style="margin: 0px; padding: 0px;">
+                   <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                       Hello <t t-out="doc_name or ''">Customer</t> <span
+                           style="font-weight: bold;" t-out="object.customer_id.name or ''">
+                   </span>
+                       <br/>
+                       <br/>
+                        Your <t t-out="doc_name or ''">services</t> <span
+                           style="font-weight: bold;" t-out="object.machine_id.name or ''">
+                        </span> was serviced on <t t-out="doc_name or ''"> on date</t> <span
+                           style="font-weight: bold;" t-out="object.machine_id.last_service_date or ''">
+                        </span> and the service is done
+
+                       <br/>
+                       <br/>
+                       <br/>Mitchell Admin
+                       <br/>
+                       <br/>
+                   </p>
+               </div>
+           </field>
+       </record>
+   </data>
+</odoo>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="sale_product_order_view_form" model="ir.ui.view">
+        <field name="name">sale.order.product.form.inherit.event.sale</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='payment_term_id']" position="after">
+                <field name="is_prime_customer" />
+            </xpath>
+            <xpath expr="/form/sheet/notebook/page/field[@name='order_line']/list/field[@name='price_unit']" position="after">
+                <field name="product_brand_id" invisible="is_master_type"/>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

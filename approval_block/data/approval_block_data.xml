@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data noupdate = "1">
+            <record id="limit_5000" model="approval.block">
+                <field name="name">Limit5000</field>
+                <field name="limit_amount">5000</field>
+            </record>
+        <record id="limit_10000" model="approval.block">
+                <field name="name">Limit10000</field>
+                <field name="limit_amount">10000</field>
+            </record>
+    </data>
+</odoo>

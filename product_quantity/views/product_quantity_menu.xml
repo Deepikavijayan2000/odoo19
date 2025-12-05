@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <menuitem id ="product_quantity_menu_root" name ="Product Quantity"/>
+
+        <menuitem id ="product_quantity" name="Product Quantity"
+                  parent="product_quantity_menu_root"
+                  action="action_product_quantity"/>
+</odoo>

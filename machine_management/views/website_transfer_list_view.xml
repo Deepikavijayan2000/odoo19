@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <template id="transfer_list_webisite_template" name="Transfers"  >
+             <t t-call="website.layout">
+                 <div id="wrap" class="oe_structure oe_empty">
+               <div class="container">
+                   <section class="s_title parallax s_parallax_is_fixed bg-black-50 pt24 pb24" data-vcss="001" data-snippet="s_title" data-scroll-background-ratio="1">
+                    <span class="s_parallax_bg oe_img_bg" style="background-image: url('/web/image/website.s_parallax_default_image'); background-position: 50% 0;"/>
+                    <div class="o_we_bg_filter bg-black-50"/>
+                    <div class="container">
+                        <h1> Machine Transfers</h1>
+                    </div>
+                </section>
+                   <div class="container s_allow_columns">
+                        <div class="row">
+                            <div class="col-lg-7 mt-4 mt-lg-0">
+                                <p class="lead">
+                                    All our machine transfers can bee seen here<br/>
+                                </p>
+                                <section>
+            <table class="table table-bordered table-responsive table-hover align-middle text-center mb-0" style="overflow-y:scroll">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Machine</th>
+                                                <th>Date</th>
+                                                <th>Customer</th>
+                                                <th>Transfer Type</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <t t-foreach="transfers" t-as="transfer">
+                                                    <tr>
+                                                        <td><a t-att-href="transfer.action_preview_machine_transfer()['url']" t-att-title="transfer.machine_id.name">
+                                <t t-out="transfer.machine_id.name" t-if="transfer.machine_id.name != '/'"/>
+                            </a></td>
+                                                        <td><span t-field="transfer.transfer_date"/></td>
+                                                        <td><span t-field="transfer.customer_id"/></td>
+                                                        <td>
+                                                            <span t-field="transfer.transfer_type"/>
+                                                        </td>
+                                                    </tr>
+                                                </t>
+                                        </tbody>
+                                    </table>
+                                </section>
+                            </div>
+                        </div>
+                   </div>
+               </div>
+                 </div>
+        </t>
+    </template>
+
+</odoo>

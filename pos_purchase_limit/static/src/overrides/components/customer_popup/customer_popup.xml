@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="pos_custom_popup.InfoPopup">
+        <Dialog title.translate="Customer Needed">
+            <div class="modal-body custom-form-view">
+                   <div class="col d-flex justify-content-between align-items-center p-3">
+                       <p>
+                       Add a customer to continue</p>
+                    </div>
+
+            </div>
+        </Dialog>
+    </t>
+</templates>

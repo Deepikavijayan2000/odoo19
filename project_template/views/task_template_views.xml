@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!--    action-->
+    <record id='action_task_template' model='ir.actions.act_window'>
+        <field name="name">Task Tempalate</field>
+        <field name="res_model">task.template</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+<!--    form view-->
+
+    <record id="task_template_form_view" model="ir.ui.view">
+            <field name="name">Task Template</field>
+            <field name="model">task.template</field>
+            <field name="arch" type="xml">
+                <form string="Task Form view">
+                    <header>
+                            <button  name="action_create_task_template"
+                             type="object" string="Create Task"
+                             />
+                    </header>
+                    <sheet>
+                        <div name="button_box" position="inside">
+                <button class="oe_stat_button"
+                         type="object"
+                         icon="fa-check"
+                         name="action_get_template_count"
+                         >
+                    <field string="Tasks"
+                               name="task_count"
+                               widget="statinfo"/>
+                </button>
+                        </div>
+                         <h1 class="d-flex w-100">
+                            <field name="name" options="{'line_breaks': False}"
+                                   widget="text"
+                                   placeholder="Task Template Title..."/>
+                        </h1>
+                        <group>
+                            <group>
+                                <field name="project_template_id"/>
+                                <field name="assignee_ids"
+                                widget="many2many_avatar_user"/>
+                                <field name="customer_id"/>
+                            </group>
+                            <group>
+                                <field name="project_ids"
+                                       widget="many2many_tags"/>
+                                <field name="company_id"/>
+                                <field name="deadline"/>
+                                <field name="priority" widget="priority"
+                                       optional="show" width="70px"/>
+
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Description">
+                                <field name="description"/>
+                            </page>
+                            <page string="Sub Tasks" >
+                                <field name="child_ids"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+    </record>
+<!--    list view-->
+    <record id="task_template_list_view" model="ir.ui.view">
+            <field name="name">Task Template</field>
+            <field name="model">task.template</field>
+            <field name="arch" type="xml">
+                <list string="task list">
+                    <field name="name"/>
+                    <field name="customer_id"/>
+                    <field name="project_template_id"/>
+                    <field name="deadline"/>
+                </list>
+            </field>
+    </record>
+
+
+</odoo>

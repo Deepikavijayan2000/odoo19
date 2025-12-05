@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+<record id="project_project_view_form_custom" model="ir.ui.view">
+            <field name="name">project.project.view.form.template</field>
+            <field name="model">project.project</field>
+            <field name="inherit_id" ref="project.edit_project"/>
+            <field name="arch" type="xml">
+                 <div name="button_box" position="inside">
+                <button class="oe_stat_button"
+                         type="object"
+                         icon="fa-check"
+                         name="action_get_template_count"
+                         >
+                    <field string="Templates"
+                               name="template_count"
+                               widget="statinfo"/>
+
+                </button>
+            </div>
+                <xpath expr="//form//header//button[@name='action_open_share_project_wizard']" position="after">
+                    <button name="action_create_template"
+                        string="Create Template"
+                        type="object"/>
+                </xpath>
+            </field>
+</record>
+</odoo>

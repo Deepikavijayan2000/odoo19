@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <menuitem id ="employee_transfer_menu_root" name ="Employee Transfer"/>
+
+        <menuitem id ="employee_transfer" name="Transfer Request"
+                  parent="employee_transfer_menu_root"
+                  action="action_employee_transfer"/>
+
+        <menuitem id ="transferred_employees" name="Employee"
+                  parent="employee_transfer_menu_root"
+                  action="view_employee_action"/>
+
+
+
+
+</odoo>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_employee_action" model="ir.actions.act_window">
+        <field name="name">Transfer Request </field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[("transfer_ids", "!=", False)]</field>
+        <field name="context">{'edit': 0,'create': 0}</field>
+    </record>
+</odoo>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+<!--    action-->
+    <record id='action_project_template' model='ir.actions.act_window'>
+        <field name="name">Project Tempalate</field>
+        <field name="res_model">project.template</field>
+        <field name="view_mode">list,form</field>
+    </record>
+<!--   menu items -->
+    <menuitem id ="project_template_menu_root" name ="Project Template"/>
+
+        <menuitem id ="project_templates" name="Templates"
+                  parent="project_template_menu_root"/>
+        <menuitem id ="project_template" name="Project Template"
+                  parent="project_templates"
+                  action="action_project_template"/>
+        <menuitem id="task_template" name="Task Template"
+                  parent="project_templates"
+                  action="action_task_template"/>
+<!--    form view-->
+    <record id="project_template_form_view" model="ir.ui.view">
+        <field name="name">Project Template</field>
+        <field name="model">project.template</field>
+        <field name="arch" type="xml">
+            <form string="Form view">
+                <header>
+                     <button  name="action_create_project_template"
+                             type="object" string="Create Project"
+                             />
+                </header>
+                <sheet>
+                    <div name="button_box" position="inside">
+                <button class="oe_stat_button"
+                         type="object"
+                         icon="fa-check"
+                         name="action_get_project_count"
+                         >
+                    <field string="Projects"
+                               name="project_count"
+                               widget="statinfo"/>
+
+                </button>
+            </div>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="customer_id"/>
+                            <field name="company_id"/>
+                        </group>
+                        <group>
+                            <field name="project_manager_id"/>
+                            <field name="start_date"
+                                   string="Planned Date"
+                                   widget="daterange" options='{"end_date_field": "end_date", "always_range": "1"}'
+                                   required="start_date or end_date" />
+                            <field name="end_date" invisible="1"
+                                   required="start_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description">
+                            <field name="description"
+                                   placeholder="Description"
+                                   widget="html"/>
+                        </page>
+                        <page string="Tasks">
+                            <field name="task_template_ids"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            <chatter/>
+            </form>
+        </field>
+    </record>
+
+</odoo>

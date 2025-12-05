@@ -1,0 +1,16 @@
+<odoo>
+
+        <menuitem id ="test_menu_root" name ="Estate"/>
+
+        <menuitem id ="test_first_level_menu" name="Advertisements" parent="test_menu_root" />
+        <menuitem id="test_second_menu" name="Properties" parent="test_first_level_menu" action="test_model_action"> </menuitem>
+
+
+        <menuitem id ="test_third_level_menu" name="Settings" parent="test_menu_root" />
+
+        <menuitem id="test_fifth_menu" name="Property Tags" parent="test_third_level_menu" action="property_tag_action"> </menuitem>
+        <menuitem id="test_fourth_menu" name="Property Type" parent="test_third_level_menu" action="property_model_action"> </menuitem>
+
+
+
+</odoo>

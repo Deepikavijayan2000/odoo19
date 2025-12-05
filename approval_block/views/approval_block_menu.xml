@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <menuitem id ="approval_block_menu_root" name ="Approval Block"/>
+
+        <menuitem id ="approval_block" name="Transfer Request"
+                  parent="approval_block_menu_root"
+                  action="action_approval_block"/>
+</odoo>

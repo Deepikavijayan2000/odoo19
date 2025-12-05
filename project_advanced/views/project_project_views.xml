@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record model="ir.ui.view" id="project_advanced_order_form">
+        <field name="name">Project order Form</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='date_start']" position="after">
+                <field name="progress" />
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

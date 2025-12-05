@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id='action_approval_block' model='ir.actions.act_window'>
+        <field name="name">Approval Block</field>
+        <field name="res_model">approval.block</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="approval_block_form_view" model="ir.ui.view">
+        <field name="name">Approval Block Form</field>
+        <field name="model">approval.block</field>
+        <field name="arch" type="xml">
+            <form string="Form view">
+                <sheet>
+                        <group>
+                            <group>
+                                <field name="name" />
+                            </group>
+                            <group>
+                                <field name="limit_amount"/>
+                            </group>
+                        </group>
+                </sheet>
+            </form>
+
+        </field>
+    </record>
+</odoo>

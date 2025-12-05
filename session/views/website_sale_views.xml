@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="website_sale_inherit" inherit_id="website_sale.products">
+        <xpath expr="//h1" position="after">
+            <p> Hiii
+            </p>
+        </xpath>
+    </template>
+</odoo>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_order_form_inherit_discount_limit" model="ir.ui.view">
+        <field name="name">sale.order.form.discount.limit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form//header//button[@name='action_quotation_send']" position="after">
+                <button name="send_request"
+                        string="Request Approval"
+                        type="object"
+                        invisible="not is_discount_greater or state in ['approved','waiting','sent','sale']"
+                        groups="sales_team.group_sale_salesman"/>
+
+                <button name="approve_request"
+                        string="Approve Discount"
+                        type="object"
+                        invisible="not is_discount_greater or state in ['draft','approved','sent','sale']"
+                        groups="sales_team.group_sale_manager"/>
+            </xpath>
+            <xpath expr="//field[@name='team_id']" position="after">
+                <field name="approval_state" readonly="1"/>
+                <field name="is_discount_greater" invisible="1"/>
+            </xpath>
+            <xpath expr="//form//header//button[@name='action_confirm'][2]" position="attributes">
+            <attribute name="invisible">state not in  ['draft','sent','approved']</attribute>
+        </xpath>
+
+        </field>
+    </record>
+</odoo>

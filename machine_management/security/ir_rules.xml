@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="machine_management_comp_rule" model="ir.rule">
+        <field name="name">Machine multi-company</field>
+        <field name="model_id" ref="model_machine_management"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="machine_transfer_comp_rule" model="ir.rule">
+        <field name="name">Machine transfer multi-company</field>
+        <field name="model_id" ref="model_machine_transfer"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="machine_service_comp_rule" model="ir.rule">
+        <field name="name">Machine service multi-company</field>
+        <field name="model_id" ref="model_machine_service"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+</odoo>

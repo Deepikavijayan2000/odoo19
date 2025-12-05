@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record model="ir.ui.view" id="product_advanced_order_form">
+        <field name="name">Product order Form</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='type']" position="after">
+                <field name="product_brand_id" />
+                <field name="product_master_type"/>
+                <field name="average_cost_product" />
+            </xpath>
+
+        </field>
+    </record>
+   <record id="product_advanced_template_list_view_sellable_inherit" model="ir.ui.view">
+            <field name="name">Product List View</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_list_view_sellable"/>
+                <field name="arch" type="xml">
+                    <xpath expr="//field[@name='list_price']" position="after">
+                        <field name="product_brand_id"/>
+                    </xpath>
+                </field>
+        </record>
+</odoo>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+<record id="project_task_view_form_custom" model="ir.ui.view">
+            <field name="name">project.task.view.form.template</field>
+            <field name="model">project.task</field>
+            <field name="inherit_id" ref="project.view_task_form2"/>
+            <field name="arch" type="xml">
+                <xpath expr="//form//header" position="inside">
+                    <button name="action_create_task_template"
+                        string="Create Task Template"
+                        type="object"/>
+                </xpath>
+            </field>
+</record>
+</odoo>

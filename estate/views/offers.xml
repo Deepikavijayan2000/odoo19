@@ -1,0 +1,36 @@
+<odoo>
+    <record id="offer_list_action" model="ir.ui.view">
+        <field name = "name">Offer action</field>
+            <field name ="model">offer_model</field>
+            <field name ="arch" type ="xml">
+                <list string ="list" editable="bottom" decoration-success="status=='n'" decoration-danger="status=='r'">
+
+
+                    <field name="price"/>
+                    <field name="partner"/>
+                    <button name="action_confirm"   type="object" icon="fa-check" invisible="status =='n'"/>
+                    <button name="action_set_done"   type="object" icon="fa-level-down" invisible="status =='r'"/>
+                    <field name="status"/>
+
+                </list>
+            </field>
+
+    </record>
+    <record id = "offer_view_action" model="ir.ui.view">
+            <field name = "name">Offer action</field>
+            <field name ="model">offer_model</field>
+            <field name ="arch" type ="xml">
+                    <form string = "view"  editable="bottom">
+                        <sheet>
+                            <group>
+                                <field name="price"/>
+                                <field name="partner"/>
+                                <field name="validity"/>
+                                <field name="Deadline"/>
+                                <field name="status"/>
+                            </group>
+                        </sheet>
+                    </form>
+            </field>
+    </record>
+</odoo>

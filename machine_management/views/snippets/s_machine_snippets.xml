@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="s_machine_snippets" name="Machine Snippet">
+         <section class="s_machine_snippets" >
+                 <div class="container">
+                    <div class="alert alert-info">
+                        <h1>Basic Snippet</h1>
+                    </div>
+                </div>
+        </section>
+    </template>
+    <template id="machine_snippets" inherit_id="website.snippets" name="Machine- Snippets">
+   <!-- Create the group -->
+   <xpath expr="//snippets[@id='snippet_groups']/*[1]" position="before">
+      <t snippet-group="machine" t-snippet="website.s_snippet_group" string="Machines"/>
+   </xpath>
+   <!-- Add the custom snippet to the group -->
+   <xpath expr="//snippets[@id='snippet_structure']/*[1]" position="before">
+      <t t-snippet="machine_management.s_machine_snippets" string="Custom snippet" group="machine">
+         <keywords>Snippet</keywords>
+      </t>
+   </xpath>
+</template>
+</odoo>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data noupdate = "1">
+            <record id="test_user_project" model="res.users">
+                <field name="name">Madison Diaz</field>
+                <field name="login">madison@diaz</field>
+                <field name="email">madisondiaz@gmail.com</field>
+                <field name="password">madisondiaz</field>
+
+            </record>
+    </data>
+</odoo>

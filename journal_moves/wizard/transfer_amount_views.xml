@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id='action_transfer_amount' model='ir.actions.act_window'>
+        <field name="name">Transfer amount</field>
+        <field name="res_model">transfer.amount</field>
+        <field name="view_mode">form</field>
+    </record>
+
+    <record id="custom_transfer_amount_form" model="ir.ui.view">
+       <field name="name">transfer.amount</field>
+       <field name="model">transfer.amount</field>
+       <field name="arch" type="xml">
+           <form string="transfer Amount">
+               <group>
+                   <field name="account_id"/>
+               </group>
+               <footer>
+                        <button string="Transfer" name="action_transfer_amount" type="object" class="oe_highlight"  />
+               </footer>
+           </form>
+       </field>
+    </record>
+</odoo>

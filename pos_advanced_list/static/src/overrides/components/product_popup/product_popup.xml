@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="point_of_sale.ProductPopup">
+        <Dialog title="Product">
+            <div class="p-3">
+                <div class="mb-2">
+                    <label>Name</label>
+                    <input type="text" t-model="state.name" class="form-control"/>
+                </div>
+                <div class="mb-2">
+                    <label>Price</label>
+                    <input type="number" t-model="state.price" class="form-control"/>
+                </div>
+                <div class="mb-2">
+                    <label>Internal Reference</label>
+                    <input type="text" t-model="state.default_code" class="form-control"/>
+                </div>
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn btn-secondary" t-on-click="props.close">Cancel</button>
+                <button class="btn btn-primary" t-on-click="saveProduct">Save</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>
